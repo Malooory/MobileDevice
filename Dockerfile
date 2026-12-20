@@ -1,6 +1,6 @@
-FROM mcr.microsoft.com/playwright:v1.49.0-jammy
+FROM mcr.microsoft.com/playwright:v1.49.1-noble
 WORKDIR /app
-COPY package.json run.js ./
-RUN npm install
-COPY ext ./ext
-CMD ["xvfb-run","-a","node","run.js"]
+COPY package.json ./
+RUN npm install --omit=dev
+COPY login.js ./
+CMD ["node", "login.js"]
